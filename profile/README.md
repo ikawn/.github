@@ -8,7 +8,7 @@ With [iKawn Mirror](https://ikawn.com/mirror/), shoppers can see how a garment l
 
 ## Start with a working example
 
-- [Run the React starter](https://github.com/ikawn/.github/tree/main/examples/react) to switch between two garments, check the first video frame and keep your API key on the server. [Read the React guide](https://ikawn.com/guides/live-virtual-try-on-react/).
+- [Run the React starter](https://github.com/ikawn/virtual-try-on-react) to switch between two garments, check the first video frame and keep your API key on the server. [Read the React guide](https://ikawn.com/guides/live-virtual-try-on-react/).
 - [Open the native iOS SDK and Xcode sample](https://github.com/ikawn/mirror-ios-sdk) to integrate Mirror with Swift Package Manager.
 
 You can browse the samples for free. Live API sessions use [Platform credits](https://platform.ikawn.com/documentation/usage-billing).

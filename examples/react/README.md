@@ -1,3 +1,5 @@
+> **[Open the maintained React starter](https://github.com/ikawn/virtual-try-on-react)** for the latest code and setup instructions. This copy remains available for existing integrations.
+
 # Live virtual try-on with React and iKawn Mirror
 
 Preview two sample garments, start a live camera session and switch garments without reconnecting. You can also upload a product photo.
