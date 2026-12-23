@@ -1,52 +1,70 @@
 # iKawn Mirror · Virtual try-on API and SDKs for web, iOS, Android, Flutter and React Native
 
+[iKawn Mirror](https://ikawn.com/mirror/) lets shoppers try on clothes in a live camera view or preview an outfit in a photo. [iKawn Platform](https://platform.ikawn.com/) provides the APIs and manages your API keys, usage and credits.
+
 [**Try the live demo**](https://ikawn.com/mirror/live-demo/) · [**Developer quickstart**](https://platform.ikawn.com/documentation/quickstart) · [**API reference**](https://platform.ikawn.com/documentation/api-reference)
 
-[![iKawn Mirror virtual try-on on a mobile product page, a scarf preview and a full-length retail mirror](./mirror-virtual-try-on.jpg)](https://ikawn.com/mirror/live-demo/)
-
-With [iKawn Mirror](https://ikawn.com/mirror/), shoppers can see how a garment looks as they move, turn and switch styles. Add live video or photo try-on to an online store, a mobile web app or an in-store kiosk.
+<p align="center">
+  <a href="https://github.com/ikawn/virtual-try-on-react"><img src="./garment-switch.gif" width="480" alt="Garment changing from a blue shirt to a beige jacket during a live iKawn Mirror try-on"></a>
+  <br>
+  <em>The presenter is AI-generated. Try-on footage was filmed with iKawn, then sharpened for video.</em>
+</p>
 
 ## Start with a working example
 
-- [Run the React starter](https://github.com/ikawn/virtual-try-on-react) to switch between two garments, check the first video frame and keep your API key on the server. [Read the React guide](https://ikawn.com/guides/live-virtual-try-on-react/).
-- [Open the native iOS SDK and Xcode sample](https://github.com/ikawn/mirror-ios-sdk) to integrate Mirror with Swift Package Manager.
-- [Open the native Android SDK and sample](https://github.com/ikawn/mirror-android-sdk) to add live try-on in Kotlin.
-- [Use the Flutter SDK](https://github.com/ikawn/mirror-flutter-sdk) on Android and iOS. Release candidate.
-- [Use the React Native SDK](https://github.com/ikawn/mirror-react-native-sdk) with Expo on Android and iOS. Release candidate.
-- [Start from the kiosk sample](https://github.com/ikawn/mirror-kiosk-starter) to build your own try-on kiosk in Kotlin.
-- [Read the Mirror Kiosk setup guide](https://github.com/ikawn/mirror-kiosk) for store tablets. The app has not been released yet.
+- **Web · JavaScript** — [Run the React starter](https://github.com/ikawn/virtual-try-on-react) to switch garments on camera. Use the [browser SDK](https://platform.ikawn.com/documentation/browser-sdk) on your site or follow the [React guide](https://ikawn.com/guides/live-virtual-try-on-react/).
+- **iOS · Swift** — [Open the iOS SDK and Xcode sample](https://github.com/ikawn/mirror-ios-sdk). Follow the [Swift Package Manager setup](https://platform.ikawn.com/documentation/ios-sdk).
+- **Android · Kotlin** — [Run the Android sample](https://github.com/ikawn/mirror-android-sdk) and follow the [Kotlin SDK guide](https://platform.ikawn.com/documentation/android-sdk).
+- **Flutter · Release candidate** — [Try the Flutter SDK](https://github.com/ikawn/mirror-flutter-sdk) for Android and iOS. [Flutter setup](https://platform.ikawn.com/documentation/mobile#flutter-sdk).
+- **React Native · Release candidate** — [Try the React Native SDK](https://github.com/ikawn/mirror-react-native-sdk) for Android and iOS with [Expo Modules](https://platform.ikawn.com/documentation/mobile#react-native-sdk). Use a development build. Expo Go cannot load the native view.
+- **Retail kiosk · Kotlin** — [Build a kiosk from the Android starter](https://github.com/ikawn/mirror-kiosk-starter) with an offline preview and sample session server.
+- **Store tablets** — [Read the Mirror Kiosk setup guide](https://github.com/ikawn/mirror-kiosk). The kiosk app has not been released yet.
 
-You can browse the samples for free. Live API sessions use [Platform credits](https://platform.ikawn.com/documentation/usage-billing).
+[![iKawn Mirror virtual try-on on a mobile product page, a scarf preview and a full-length retail mirror](./mirror-virtual-try-on.jpg)](https://ikawn.com/mirror/live-demo/)
 
-## Build a virtual fitting room
+## Build a virtual fitting room with iKawn Platform
 
-- **Live video** · [Create a session on your server](https://platform.ikawn.com/documentation/quickstart), then connect the shopper’s camera with the [browser SDK](https://platform.ikawn.com/documentation/browser-sdk). Keep your API key on the server.
-- **Photo try-on** · Send a shopper photo and a product image to the [photo try-on API](https://platform.ikawn.com/documentation/photo-try-on) to generate a still preview.
-- **Retail mirrors** · Follow the [portrait camera and kiosk guide](https://platform.ikawn.com/documentation/mobile#portrait-camera-and-kiosk-display) to frame a full-length display.
+Try your product in [Playground](https://platform.ikawn.com/playground/live), then create an API key in [iKawn Platform](https://platform.ikawn.com/keys). Keep the key on your server.
 
-## Switch garments without restarting the camera
+- **Live video** — Your server creates a session with `POST https://api.ikawn.com/v1/sessions`. Return the scoped session response to the authenticated client. The SDK connects the camera. See the [session lifecycle](https://platform.ikawn.com/documentation/session-lifecycle).
+- **Photo try-on** — Your server sends a person photo and a product image to `POST https://platform.ikawn.com/v1/images/try-on`. Follow the [photo API guide](https://platform.ikawn.com/documentation/photo-try-on) to retrieve the result.
+- **Retail mirrors** — Follow the [portrait camera and kiosk guide](https://platform.ikawn.com/documentation/mobile#portrait-camera-and-kiosk-display) to frame a full-length display.
 
-When a shopper selects another product, pass its image file to the active session.
+### Switch garments without restarting the camera
+
+When a shopper selects another product, pass its image to the active JavaScript SDK session.
 
 ```js
 await live.set({ referenceImage: nextGarmentFile })
 ```
 
-[Explore live updates](https://platform.ikawn.com/documentation/updates) · [Compare Standard and Mirror Pro](https://platform.ikawn.com/documentation/mirror-pro) · [Open the developer platform](https://platform.ikawn.com/)
+[Explore live updates](https://platform.ikawn.com/documentation/updates) · [Compare Standard and Mirror Pro](https://platform.ikawn.com/documentation/mirror-pro) · [Recording controls and privacy](https://platform.ikawn.com/documentation/recording-privacy)
+
+## API documentation for developers and AI agents
+
+- **Find a guide** — [Documentation index for agents (llms.txt)](https://platform.ikawn.com/llms.txt) · [Full documentation in Markdown](https://platform.ikawn.com/llms-full.txt) · [Quickstart in Markdown](https://platform.ikawn.com/documentation/quickstart.md)
+- **Inspect requests and responses** — [OpenAPI specification](https://platform.ikawn.com/openapi.json) · [Public Postman workspace](https://www.postman.com/ikawn-mirror/ikawn-mirror-api) · [Importable Postman collection](https://platform.ikawn.com/postman.json)
+- **Maintain an integration** — [Errors and support](https://platform.ikawn.com/documentation/errors) · [Release notes](https://platform.ikawn.com/documentation/releases)
+- **Read the guides** — [English](https://platform.ikawn.com/documentation) · [Português do Brasil](https://platform.ikawn.com/pt-br/documentation) · [Español](https://platform.ikawn.com/es/documentation)
 
 ## FAQ
 
 **Can I try iKawn Mirror without an API key?**
-Yes. You can browse the sample garments without a key. Live try-on needs a Platform account and credits. Eligible verified accounts receive 300 free test credits.
+
+Yes. You can browse sample garments without a key. Live API sessions require a Platform account and credits. Eligible verified accounts receive 300 free test credits.
 
 **Does the virtual try-on API support live video and photos?**
-Yes. Use [live video](https://platform.ikawn.com/documentation/quickstart) for a moving camera view, or the [photo API](https://platform.ikawn.com/documentation/photo-try-on) for a still preview.
+
+Yes. Use [live video](https://platform.ikawn.com/documentation/quickstart) for a moving camera view or the [photo API](https://platform.ikawn.com/documentation/photo-try-on) for a still preview.
 
 **Can shoppers switch garments without restarting the camera?**
-Yes. Pass the next garment image to the [active session](https://platform.ikawn.com/documentation/updates).
+
+Yes. Send the next garment image to the [active session](https://platform.ikawn.com/documentation/updates).
 
 **Which platforms are supported?**
-Web, iOS 16 or later and Android 8.0 or later. Flutter and React Native are available as release candidates.
+
+Use JavaScript for browsers, Swift for iOS 16 or later, or Kotlin for Android 8.0 or later. Flutter and React Native with Expo Modules are available as release candidates for Android and iOS.
 
 **How is usage charged?**
-Try-ons use Platform credits. See [usage and billing](https://platform.ikawn.com/documentation/usage-billing).
+
+Live try-on uses credits by connected time, including idle time while connected. Photo try-on uses credits per successful image. See [usage and billing](https://platform.ikawn.com/documentation/usage-billing) for current rates.
