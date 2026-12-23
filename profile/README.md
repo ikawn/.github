@@ -4,11 +4,7 @@
 
 [**Try the live demo**](https://ikawn.com/mirror/live-demo/) · [**Developer quickstart**](https://platform.ikawn.com/documentation/quickstart) · [**API reference**](https://platform.ikawn.com/documentation/api-reference)
 
-<p align="center">
-  <a href="https://github.com/ikawn/virtual-try-on-react"><img src="./garment-switch.gif" width="480" alt="Garment changing from a blue shirt to a beige jacket during a live iKawn Mirror try-on"></a>
-  <br>
-  <em>The presenter is AI-generated. Try-on footage was filmed with iKawn, then sharpened for video.</em>
-</p>
+[![iKawn Mirror virtual try-on on a mobile product page, a scarf preview and a full-length retail mirror](./mirror-virtual-try-on.jpg)](https://ikawn.com/mirror/live-demo/)
 
 ## Start with a working example
 
@@ -20,8 +16,6 @@
 - **Retail kiosk · Kotlin** — [Build a kiosk from the Android starter](https://github.com/ikawn/mirror-kiosk-starter) with an offline preview and sample session server.
 - **Store tablets** — [Read the Mirror Kiosk setup guide](https://github.com/ikawn/mirror-kiosk). The kiosk app has not been released yet.
 
-[![iKawn Mirror virtual try-on on a mobile product page, a scarf preview and a full-length retail mirror](./mirror-virtual-try-on.jpg)](https://ikawn.com/mirror/live-demo/)
-
 ## Build a virtual fitting room with iKawn Platform
 
 Try your product in [Playground](https://platform.ikawn.com/playground/live), then create an API key in [iKawn Platform](https://platform.ikawn.com/keys). Keep the key on your server.
@@ -31,6 +25,12 @@ Try your product in [Playground](https://platform.ikawn.com/playground/live), th
 - **Retail mirrors** — Follow the [portrait camera and kiosk guide](https://platform.ikawn.com/documentation/mobile#portrait-camera-and-kiosk-display) to frame a full-length display.
 
 ### Switch garments without restarting the camera
+
+<p align="center">
+  <a href="https://github.com/ikawn/virtual-try-on-react"><img src="./garment-switch.gif" width="480" alt="Garment changing from a blue shirt to a beige jacket during a live iKawn Mirror try-on"></a>
+  <br>
+  <em>The presenter is AI-generated. Try-on footage was filmed with iKawn, then sharpened for video.</em>
+</p>
 
 When a shopper selects another product, pass its image to the active JavaScript SDK session.
 
@@ -49,22 +49,22 @@ await live.set({ referenceImage: nextGarmentFile })
 
 ## FAQ
 
-**Can I try iKawn Mirror without an API key?**
+**Q: Can I try iKawn Mirror without an API key?**
 
-Yes. You can browse sample garments without a key. Live API sessions require a Platform account and credits. Eligible verified accounts receive 300 free test credits.
+> **A:** Yes. You can browse sample garments without a key. Live API sessions require a Platform account and credits. Eligible verified accounts receive 300 free test credits.
 
-**Does the virtual try-on API support live video and photos?**
+**Q: Does the virtual try-on API support live video and photos?**
 
-Yes. Use [live video](https://platform.ikawn.com/documentation/quickstart) for a moving camera view or the [photo API](https://platform.ikawn.com/documentation/photo-try-on) for a still preview.
+> **A:** Yes. Use [live video](https://platform.ikawn.com/documentation/quickstart) for a moving camera view or the [photo API](https://platform.ikawn.com/documentation/photo-try-on) for a still preview.
 
-**Can shoppers switch garments without restarting the camera?**
+**Q: Can shoppers switch garments without restarting the camera?**
 
-Yes. Send the next garment image to the [active session](https://platform.ikawn.com/documentation/updates).
+> **A:** Yes. Send the next garment image to the [active session](https://platform.ikawn.com/documentation/updates).
 
-**Which platforms are supported?**
+**Q: Which platforms are supported?**
 
-Use JavaScript for browsers, Swift for iOS 16 or later, or Kotlin for Android 8.0 or later. Flutter and React Native with Expo Modules are available as release candidates for Android and iOS.
+> **A:** Use JavaScript for browsers, Swift for iOS 16 or later, or Kotlin for Android 8.0 or later. Flutter and React Native with Expo Modules are available as release candidates for Android and iOS.
 
-**How is usage charged?**
+**Q: How is usage charged?**
 
-Live try-on uses credits by connected time, including idle time while connected. Photo try-on uses credits per successful image. See [usage and billing](https://platform.ikawn.com/documentation/usage-billing) for current rates.
+> **A:** Live try-on uses credits by connected time, including idle time while connected. Photo try-on uses credits per successful image. See [usage and billing](https://platform.ikawn.com/documentation/usage-billing) for current rates.
