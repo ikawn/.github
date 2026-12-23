@@ -1,4 +1,4 @@
-# iKawn Mirror · Virtual try-on API, JavaScript and iOS SDKs
+# iKawn Mirror · Virtual try-on API and SDKs for web, iOS, Android, Flutter and React Native
 
 [**Try the live demo**](https://ikawn.com/mirror/live-demo/) · [**Developer quickstart**](https://platform.ikawn.com/documentation/quickstart) · [**API reference**](https://platform.ikawn.com/documentation/api-reference)
 
@@ -10,6 +10,11 @@ With [iKawn Mirror](https://ikawn.com/mirror/), shoppers can see how a garment l
 
 - [Run the React starter](https://github.com/ikawn/virtual-try-on-react) to switch between two garments, check the first video frame and keep your API key on the server. [Read the React guide](https://ikawn.com/guides/live-virtual-try-on-react/).
 - [Open the native iOS SDK and Xcode sample](https://github.com/ikawn/mirror-ios-sdk) to integrate Mirror with Swift Package Manager.
+- [Open the native Android SDK and sample](https://github.com/ikawn/mirror-android-sdk) to add live try-on in Kotlin.
+- [Use the Flutter SDK](https://github.com/ikawn/mirror-flutter-sdk) on Android and iOS. Release candidate.
+- [Use the React Native SDK](https://github.com/ikawn/mirror-react-native-sdk) with Expo on Android and iOS. Release candidate.
+- [Start from the kiosk sample](https://github.com/ikawn/mirror-kiosk-starter) to build your own try-on kiosk in Kotlin.
+- [Read the Mirror Kiosk setup guide](https://github.com/ikawn/mirror-kiosk) for store tablets. The app has not been released yet.
 
 You can browse the samples for free. Live API sessions use [Platform credits](https://platform.ikawn.com/documentation/usage-billing).
 
@@ -28,3 +33,20 @@ await live.set({ referenceImage: nextGarmentFile })
 ```
 
 [Explore live updates](https://platform.ikawn.com/documentation/updates) · [Compare Standard and Mirror Pro](https://platform.ikawn.com/documentation/mirror-pro) · [Open the developer platform](https://platform.ikawn.com/)
+
+## FAQ
+
+**Can I try iKawn Mirror without an API key?**
+Yes. You can browse the sample garments without a key. Live try-on needs a Platform account and credits. Eligible verified accounts receive 300 free test credits.
+
+**Does the virtual try-on API support live video and photos?**
+Yes. Use [live video](https://platform.ikawn.com/documentation/quickstart) for a moving camera view, or the [photo API](https://platform.ikawn.com/documentation/photo-try-on) for a still preview.
+
+**Can shoppers switch garments without restarting the camera?**
+Yes. Pass the next garment image to the [active session](https://platform.ikawn.com/documentation/updates).
+
+**Which platforms are supported?**
+Web, iOS 16 or later and Android 8.0 or later. Flutter and React Native are available as release candidates.
+
+**How is usage charged?**
+Try-ons use Platform credits. See [usage and billing](https://platform.ikawn.com/documentation/usage-billing).
